@@ -11,6 +11,7 @@ Game ular tangga 50 petak untuk dimainkan bersama keluarga. Setiap petak punya k
 6. Siapa pun yang mencapai petak 50 lebih dulu menang. Angka dadu yang lebih dari cukup tetap berhenti di 50.
 
 Permainan tersimpan otomatis di browser, jadi aman kalau halaman tertutup.
+Tombol 🔔 menyalakan/mematikan efek suara (dadu, langkah bidak, kartu, naik tangga, turun ular), dan tombol 🔊 untuk musik latar.
 
 ## Tangga dan ular
 | Tangga | | Ular | |
@@ -22,7 +23,7 @@ Permainan tersimpan otomatis di browser, jadi aman kalau halaman tertutup.
 
 ## Mengganti gambar petak
 Taruh gambar di `assets/petak/` dengan nama `01.png`, `02.png`, … `50.png` (persegi, disarankan 512×512).
-Selama gambar belum ada, petak memakai ikon sementara.
+Gambar diberi latar transparan agar menyatu dengan warna petak. Jika ada gambar yang belum tersedia, petak memakai ikon sementara.
 
 ## Mengubah kegiatan
 Semua kegiatan, posisi tangga, dan posisi ular ada di `kegiatan.js`.
