@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ular Tangga Keluarga</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <h1>Ular Tangga Keluarga</h1>
+  <button id="btnMusik" class="ikonbtn" aria-label="Musik nyala/mati" title="Musik">🔇</button>
+</header>
+
+<main class="wrap">
+  <section class="papan-wrap">
+    <div id="papan" class="papan" aria-label="Papan ular tangga 50 petak"></div>
+    <svg id="lapisan" class="lapisan" aria-hidden="true"></svg>
+    <div id="bidak" class="bidak-lapisan"></div>
+  </section>
+
+  <aside class="panel">
+    <div id="giliran" class="giliran">Siapkan pemain dulu</div>
+    <div class="dadu-baris">
+      <div id="dadu" class="dadu" aria-live="polite"></div>
+      <button id="btnKocok" class="btn utama" disabled>Kocok Dadu</button>
+    </div>
+    <ul id="daftarPemain" class="daftar"></ul>
+    <button id="btnUlang" class="btn kecil">Main dari awal</button>
+  </aside>
+</main>
+
+<!-- Layar persiapan -->
+<div id="layarMulai" class="layar">
+  <form id="formMulai" class="kartu">
+    <h2>Siapa yang main?</h2>
+    <p class="kecil-teks">Kosongkan nama kalau tidak ikut. Minimal 2 pemain.</p>
+    <div id="isianPemain" class="isian"></div>
+    <button class="btn utama besar" type="submit">Ayo Main! ▶</button>
+  </form>
+</div>
+
+<!-- Kartu kegiatan -->
+<div id="layarKegiatan" class="layar" hidden>
+  <div class="kartu kegiatan">
+    <div id="kgNomor" class="kg-nomor"></div>
+    <div id="kgGambar" class="kg-gambar"></div>
+    <p id="kgSiapa" class="kg-siapa"></p>
+    <p id="kgTeks" class="kg-teks"></p>
+    <p id="kgEfek" class="kg-efek"></p>
+    <button id="btnSudah" class="btn utama besar">Sudah! ✓</button>
+  </div>
+</div>
+
+<!-- Pemenang -->
+<div id="layarMenang" class="layar" hidden>
+  <div class="kartu menang">
+    <div class="piala">🏆</div>
+    <h2 id="mnTeks"></h2>
+    <p>Alhamdulillah! Sekarang pelukan keluarga dulu ya 🤗</p>
+    <button id="btnLagi" class="btn utama besar">Main Lagi</button>
+  </div>
+</div>
+
+<audio id="musik" src="assets/musik.mp3" loop preload="auto"></audio>
+
+<script src="kegiatan.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
