@@ -61,3 +61,67 @@ const TANGGA = { 4: 15, 9: 22, 19: 33, 28: 41 };
 
 // Kepala ular → ekor ular (kebiasaan buruk)
 const ULAR = { 24: 11, 36: 20, 44: 30, 49: 35 };
+
+// =============================================================
+//  TEMA 2 — gambar di assets/petak-v2/
+// =============================================================
+const PETAK2 = [
+  { k: "MULAI! Ucapkan Assalamu'alaikum ke semua pemain", ikon: "👋" },
+  { k: "Lompat seperti katak 3 kali", ikon: "🐸" },
+  { k: "Bantu membawa piring ke dapur", ikon: "🍽️" },
+  { k: "Tirukan suara sapi", ikon: "🐄" },
+  { k: "Sebutkan 3 hewan di kebun binatang", ikon: "🦒" },
+  { k: "Sebutkan huruf hijaiyah yang kamu tahu", ikon: "📗" },
+  { k: "Peragakan gerakan wudhu", ikon: "🚰" },
+  { k: "Peluk Ayah erat-erat", ikon: "🤗" },
+  { k: "Sebutkan 3 bentuk (bulat, segitiga, kotak)", ikon: "🔺" },
+  { k: "Jalan jinjit 5 langkah", ikon: "🩰" },
+  { k: "Tirukan suara kambing", ikon: "🐐" },
+  { k: "Rapikan mainan ke kotaknya", ikon: "🧸" },
+  { k: "Tunjuk anggota tubuh yang disebut pemain lain", ikon: "👂" },
+  { k: "Cium pipi Ibu", ikon: "😘" },
+  { k: "Kepakkan tangan seperti burung terbang", ikon: "🐦" },
+  { k: "Ucapkan \"tolong\" dan \"maaf\"", ikon: "🙏" },
+  { k: "Tebak benda yang disembunyikan di balik punggung", ikon: "🚗" },
+  { k: "Lupa cuci tangan! Peragakan cara cuci tangan", ikon: "🧼" },
+  { k: "Sebutkan nama 3 sayur", ikon: "🥕" },
+  { k: "Jongkok-berdiri 5 kali", ikon: "🏋️" },
+  { k: "Ucapkan salam saat masuk rumah", ikon: "🏠" },
+  { k: "Tirukan suara mobil \"brem-brem\"", ikon: "🚗" },
+  { k: "Ucapkan Allahu Akbar 3 kali", ikon: "🕌" },
+  { k: "Sebutkan warna baju semua pemain", ikon: "👕" },
+  { k: "Jalan menyamping seperti kepiting", ikon: "🦀" },
+  { k: "Bisikkan kata rahasia ke pemain lain", ikon: "🤫" },
+  { k: "Hitung semua jari tanganmu", ikon: "🖐️" },
+  { k: "Tirukan ikan berenang", ikon: "🐟" },
+  { k: "Teriak-teriak di rumah! Bilang pelan \"Aku anak baik\"", ikon: "🤭" },
+  { k: "Ceritakan mimpi yang kamu ingat", ikon: "💭" },
+  { k: "Simpan sepatu di rak", ikon: "👟" },
+  { k: "Sebutkan 3 benda berbentuk bulat", ikon: "⚽" },
+  { k: "Mengaum seperti singa", ikon: "🦁" },
+  { k: "Baca doa bangun tidur", ikon: "🛏️" },
+  { k: "Kedipkan mata 5 kali", ikon: "😉" },
+  { k: "Tirukan kereta api \"tut-tut\"", ikon: "🚂" },
+  { k: "Tepuk bahu sendiri dan bilang \"Aku hebat!\"", ikon: "💪" },
+  { k: "Tunjukkan senyum terlebarmu", ikon: "😁" },
+  { k: "Sebutkan hewan yang bisa terbang", ikon: "🦋" },
+  { k: "Joget bersama pemain di sebelahmu", ikon: "💃" },
+  { k: "Bershalawat bersama", ikon: "🎶" },
+  { k: "Main HP terus! Taruh HP, lalu lompat 5 kali", ikon: "📱" },
+  { k: "Tirukan suara burung hantu", ikon: "🦉" },
+  { k: "Sebutkan cita-citamu", ikon: "🩺" },
+  { k: "Jadi patung, diam 5 detik", ikon: "🗿" },
+  { k: "Tepuk tangan berirama bersama", ikon: "👏" },
+  { k: "Tidak sabar antre! Berbaris rapi di belakang pemain lain", ikon: "🚶" },
+  { k: "Bilang \"Aku sayang kalian\" ke semua pemain", ikon: "❤️" },
+  { k: "Tirukan dinosaurus besar", ikon: "🦖" },
+  { k: "FINIS! Ucapkan Alhamdulillah, lalu tos keluarga", ikon: "🏆" },
+];
+const TANGGA2 = { 3: 16, 12: 27, 21: 38, 31: 46 };
+const ULAR2 = { 18: 7, 29: 14, 42: 25, 47: 33 };
+
+// Daftar tema yang bisa dipilih di layar awal
+const TEMA = {
+  1: { nama: "TEMA 1", ket: "Gerak, doa harian, kasih sayang", petak: PETAK, tangga: TANGGA, ular: ULAR, folder: "petak" },
+  2: { nama: "TEMA 2", ket: "Hewan, adab di rumah, ibadah", petak: PETAK2, tangga: TANGGA2, ular: ULAR2, folder: "petak-v2" },
+};

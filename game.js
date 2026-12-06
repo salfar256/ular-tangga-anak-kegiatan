@@ -9,14 +9,16 @@
   const nomor2 = (n) => String(n).padStart(2, "0");
 
   // ---------- Gambar petak (otomatis pakai ikon kalau gambar belum ada) ----------
+  let tema = 1, P = PETAK, T = TANGGA, U = ULAR, FOLDER = "petak";
   const adaGambar = {};
   const isiGambar = (el, n) => {
-    if (adaGambar[n] === false) { el.innerHTML = `<span class="ikon">${PETAK[n - 1].ikon}</span>`; return; }
+    if (adaGambar[FOLDER + n] === false) { el.innerHTML = `<span class="ikon">${P[n - 1].ikon}</span>`; return; }
     const img = new Image();
     img.alt = "";
-    img.onload = () => { adaGambar[n] = true; };
-    img.onerror = () => { adaGambar[n] = false; el.innerHTML = `<span class="ikon">${PETAK[n - 1].ikon}</span>`; };
-    img.src = `assets/petak/${nomor2(n)}.png`;
+    const kunci = FOLDER + n;
+    img.onload = () => { adaGambar[kunci] = true; };
+    img.onerror = () => { adaGambar[kunci] = false; el.innerHTML = `<span class="ikon">${P[n - 1].ikon}</span>`; };
+    img.src = `assets/${FOLDER}/${nomor2(n)}.png`;
     el.innerHTML = ""; el.appendChild(img);
   };
 
@@ -36,21 +38,21 @@
     papan.innerHTML = "";
     for (let n = 1; n <= TOTAL; n++) {
       const d = document.createElement("div");
-      d.className = "petak" + (TANGGA[n] ? " tangga" : "") + (ULAR[n] ? " ular" : "") + (n === 1 || n === TOTAL ? " akhir" : "");
+      d.className = "petak" + (T[n] ? " tangga" : "") + (U[n] ? " ular" : "") + (n === 1 || n === TOTAL ? " akhir" : "");
       d.dataset.n = n;
       const p = posisiGrid(n);
       d.style.gridRow = p.row; d.style.gridColumn = p.col;
-      d.title = `${n}. ${PETAK[n - 1].k}`;
+      d.title = `${n}. ${P[n - 1].k}`;
       const isi = document.createElement("div");
       isi.style.cssText = "width:100%;height:100%;display:grid;place-items:center";
       d.appendChild(isi);
       const no = document.createElement("span");
       no.className = "no"; no.textContent = n;
       d.appendChild(no);
-      if (TANGGA[n] || ULAR[n]) {
+      if (T[n] || U[n]) {
         const tag = document.createElement("span");
-        tag.className = "tag " + (TANGGA[n] ? "naik" : "turun");
-        tag.textContent = TANGGA[n] ? `▲${TANGGA[n]}` : `▼${ULAR[n]}`;
+        tag.className = "tag " + (T[n] ? "naik" : "turun");
+        tag.textContent = T[n] ? `▲${T[n]}` : `▼${U[n]}`;
         d.appendChild(tag);
       }
       papan.appendChild(d);
@@ -107,10 +109,20 @@
     let s = "";
     // Ular & tangga dibuat transparan agar gambar petak tetap terlihat;
     // yang sedang dipakai pemain disorot penuh.
-    Object.entries(TANGGA).forEach(([a, z]) => { const p = pusat(+a); s += `<g class="jalur" data-dari="${a}">${gambarTangga(p, pusat(+z), p.w)}</g>`; });
-    Object.entries(ULAR).forEach(([a, z], i) => { const p = pusat(+a); s += `<g class="jalur" data-dari="${a}">${gambarUlar(p, pusat(+z), p.w, warnaUlar[i % 4])}</g>`; });
+    Object.entries(T).forEach(([a, z]) => { const p = pusat(+a); s += `<g class="jalur" data-dari="${a}">${gambarTangga(p, pusat(+z), p.w)}</g>`; });
+    Object.entries(U).forEach(([a, z], i) => { const p = pusat(+a); s += `<g class="jalur" data-dari="${a}">${gambarUlar(p, pusat(+z), p.w, warnaUlar[i % 4])}</g>`; });
     lapisan.innerHTML = s;
     letakkanBidak();
+  };
+
+  const pakaiTema = (t) => {
+    tema = TEMA[t] ? +t : 1;
+    const x = TEMA[tema];
+    P = x.petak; T = x.tangga; U = x.ular; FOLDER = x.folder;
+    document.body.dataset.tema = tema;
+    $("labelTema").textContent = x.nama;
+    lapisBidak.innerHTML = "";
+    buatPapan(); gambarLapisan();
   };
 
   // ---------- Pemain ----------
@@ -120,7 +132,7 @@
     { nama: "Uto", warna: "#43a047" },
     { nama: "", warna: "#ff9800" },
   ];
-  let st = { pemain: [], giliran: 0, selesai: false };
+  let st = { pemain: [], giliran: 0, selesai: false, tema: 1 };
   let sibuk = false;
 
   const simpan = () => { try { localStorage.setItem(KUNCI, JSON.stringify(st)); } catch (e) {} };
@@ -169,10 +181,10 @@
     $("kgNomor").textContent = `Petak ${n}`;
     isiGambar($("kgGambar"), n);
     $("kgSiapa").textContent = `${pemain.nama}, ayo lakukan:`;
-    $("kgTeks").textContent = PETAK[n - 1].k;
+    $("kgTeks").textContent = P[n - 1].k;
     const efek = $("kgEfek");
-    if (TANGGA[n]) { efek.textContent = `Hebat! Naik tangga ke petak ${TANGGA[n]} 🪜`; efek.className = "kg-efek naik"; }
-    else if (ULAR[n]) { efek.textContent = `Yah, turun lewat ular ke petak ${ULAR[n]} 🐍`; efek.className = "kg-efek turun"; }
+    if (T[n]) { efek.textContent = `Hebat! Naik tangga ke petak ${T[n]} 🪜`; efek.className = "kg-efek naik"; }
+    else if (U[n]) { efek.textContent = `Yah, turun lewat ular ke petak ${U[n]} 🐍`; efek.className = "kg-efek turun"; }
     else { efek.textContent = ""; efek.className = "kg-efek"; }
     $("layarKegiatan").hidden = false;
     SUARA.kartu();
@@ -263,12 +275,12 @@
     tampilDaftar();
 
     const dari = p.pos;
-    if (TANGGA[dari] || ULAR[dari]) sorot(dari, true);
+    if (T[dari] || U[dari]) sorot(dari, true);
     await tampilKegiatan(dari, p);
-    const loncat = TANGGA[dari] || ULAR[dari];
+    const loncat = T[dari] || U[dari];
     if (loncat) {
       await tunggu(150);
-      TANGGA[dari] ? SUARA.naik() : SUARA.turun();
+      T[dari] ? SUARA.naik() : SUARA.turun();
       lapisBidak.classList.add("lambat");
       p.pos = loncat; letakkanBidak();
       await tunggu(900);
@@ -295,6 +307,10 @@
   // ---------- Layar persiapan ----------
   const tampilFormMulai = () => {
     const awal = st.pemain.length ? [...st.pemain.map((p) => ({ nama: p.nama, warna: p.warna })), ...BAWAAN].slice(0, 4) : BAWAAN;
+    const pilih = st.tema || tema;
+    $("pilihTema").innerHTML = Object.entries(TEMA).map(([k, x]) =>
+      `<label class="opsi-tema"><input type="radio" name="tema" value="${k}" ${+k === +pilih ? "checked" : ""}>
+       <span><b>${esc(x.nama)}</b><small>${esc(x.ket)}</small></span></label>`).join("");
     $("isianPemain").innerHTML = awal.map((p, i) =>
       `<label><input type="color" id="w${i}" value="${esc(p.warna)}" aria-label="Warna pemain ${i + 1}">
        <input type="text" id="n${i}" value="${esc(p.nama)}" placeholder="Pemain ${i + 1}" maxlength="12"></label>`).join("");
@@ -308,7 +324,9 @@
       if (nama) pemain.push({ nama, warna: $("w" + i).value, pos: 0 });
     }
     if (pemain.length < 2) { $("n1").focus(); $("n1").placeholder = "Isi minimal 2 pemain"; return; }
-    st = { pemain, giliran: 0, selesai: false };
+    const t = +(document.querySelector('input[name="tema"]:checked')?.value || 1);
+    st = { pemain, giliran: 0, selesai: false, tema: t };
+    pakaiTema(t);
     lapisBidak.innerHTML = "";
     simpan();
     $("layarMulai").hidden = true;
@@ -320,14 +338,14 @@
   $("btnLagi").addEventListener("click", ulang);
 
   // ---------- Mulai ----------
-  buatPapan();
+  pakaiTema(1);
   tampilDadu(1);
   const lama = muat();
   if (lama && !lama.selesai) {
-    st = lama; $("layarMulai").hidden = true; tampilDaftar();
+    st = lama; pakaiTema(lama.tema || 1); $("layarMulai").hidden = true; tampilDaftar();
     // musik baru boleh bunyi setelah layar disentuh
     document.addEventListener("pointerdown", () => { if (musikNyala) musik.play().catch(() => {}); aturMusik(); }, { once: true });
-  } else { st.pemain = []; tampilFormMulai(); }
+  } else { st.pemain = []; if (lama) st.tema = lama.tema; tampilFormMulai(); }
   $("btnMusik").textContent = musikNyala ? "🔊" : "🔇";
 
   const ro = new ResizeObserver(() => {
